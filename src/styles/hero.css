@@ -1,0 +1,125 @@
+.hero {
+  width: min(91%, 120rem);
+  min-height: 100svh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+.mast, .hero footer, .scatter figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.mast, .hero footer { padding-block: clamp(.9rem, 2svh, 1.6rem) }
+.mast .index-trigger {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(.75rem, 1vw, 1rem);
+  padding-block: .9rem;
+  margin-block: -.9rem;
+}
+
+.rule { height: 1px; background: currentColor; opacity: .55 }
+.hero main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  padding-block: clamp(2rem, 4svh, 4rem);
+}
+.hero h1 {
+  font-size: clamp(3rem, min(6.8vw, 11svh), 9rem);
+  line-height: .92;
+  font-variation-settings: 'opsz' 76, 'wdth' 92;
+  margin: .24em 0 .32em -.035em;
+}
+.support p { max-width: 34ch; font-size: clamp(1rem, 1.36vw, 1.8rem); letter-spacing: -.025em; text-wrap: balance }
+.scatter {
+  position: relative;
+  width: min(88%, max(25rem, 47svh));
+}
+.scatter svg { display: block; width: 100%; overflow: visible }
+.annotation text { font-size: 18px; letter-spacing: .06em }
+.scatter figcaption { margin-top: 1.2rem; color: var(--muted) }
+.scatter .target {
+  position: absolute;
+  left: 58.333333%;
+  top: 0;
+  margin-top: 15.833333%;
+  transform: translate(-50%, -50%);
+  width: max(44px, 7%);
+  aspect-ratio: 1;
+  padding: 0;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+.target::after {
+  content: '';
+  width: clamp(18px, 1.65vw, 36px);
+  aspect-ratio: 1;
+  background: var(--acid-lime);
+  border: 1.5px solid var(--forest);
+  border-radius: 50%;
+}
+.target[aria-expanded=true]::after { outline: 2px solid var(--forest); outline-offset: 3px }
+#insight {
+  position: absolute;
+  top: 0;
+  margin-top: calc(15.833333% + 28px);
+  left: 58.333333%;
+  transform: translateX(-50%);
+  width: min(80%, 18rem);
+  padding: 1rem;
+  background: var(--forest);
+  color: var(--paper);
+  font-size: 1rem;
+}
+.hero footer a { display: inline-flex; align-items: center; gap: .6rem; flex-shrink: 0; color: inherit; text-underline-offset: .25em; padding-block: .8rem; margin-block: -.8rem }
+.hero footer a, .mast .index-trigger { position: relative; isolation: isolate }
+.hero footer a::before, .mast .index-trigger::before {
+  content: '';
+  position: absolute;
+  inset: 15% -.32em;
+  background: var(--acid-lime);
+  z-index: -1;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.mast .index-trigger::before { inset: auto 0 22%; height: 3px; background: currentColor }
+.hero footer a:is(:focus-visible,:active)::before, .mast .index-trigger:focus-visible::before { transform: none }
+@media (hover:hover) and (pointer:fine) {
+  .hero footer a:hover::before, .mast .index-trigger:hover::before { transform: none }
+  .hero footer a:hover svg { translate: 2px -3px }
+  .mast .index-trigger:hover span { translate: 2px 0 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero footer a::before, .mast .index-trigger::before { transition: transform .32s var(--ease-out) }
+  .mast .index-trigger span, .hero footer a svg { transition: translate .22s var(--ease-out) }
+  #insight:not([hidden]) { animation: insight-in .18s var(--ease-out) }
+  @keyframes insight-in { from { opacity: 0; translate: 0 -4px } }
+}
+@media (max-width: 54rem) {
+  .hero { width: 89%; min-height: auto }
+  .hero main { grid-template-columns: 100%; gap: 2rem }
+  .scatter { width: min(100%, 31rem); justify-self: center }
+  .support { display: grid; grid-template-columns: 55% 45%; align-items: end }
+  .support .label { grid-column: 1 / -1 }
+  .support p { margin-bottom: .75rem }
+  .hero h1 { font-size: 8vw; margin-bottom: 0 }
+}
+@media (max-width: 38rem) {
+  .support { display: block }
+  .hero h1 { font-size: 12vw; margin-bottom: .35em }
+  .support p { margin-bottom: 0 }
+  .annotation text { font-size: 21px }
+  .hero footer, .mast .label { font-size: .625rem; letter-spacing: .02em }
+  .hero footer a { gap: .3rem }
+}

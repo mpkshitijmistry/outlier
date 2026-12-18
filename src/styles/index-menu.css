@@ -1,0 +1,50 @@
+html:has(#index-menu[open]) { overflow: hidden }
+#index-menu {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--forest) url('../assets/grain.svg');
+  color: var(--paper);
+  --focus: var(--acid-lime);
+}
+#index-menu::backdrop { background: rgb(16 16 16 / .56) }
+#index-menu nav { width: min(91%, 120rem); margin: auto; padding: .6rem 0 var(--gap) }
+.index-top, #index-menu a { display: flex; align-items: center; gap: var(--gap) }
+.index-top { justify-content: space-between; padding-bottom: .6rem }
+.index-top button {
+  font: inherit;
+  text-transform: uppercase;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  background: transparent;
+  color: var(--acid-lime);
+}
+#index-menu a {
+  color: inherit;
+  text-decoration: none;
+  border-top: 1px solid #f0efe65c;
+  font: 430 clamp(1.75rem, min(6.1vw, 11svh), 8rem)/1.05 var(--display);
+  font-variation-settings: 'wdth' 90, 'opsz' 68;
+  letter-spacing: -.01em;
+  padding-block: clamp(.9rem, 1.9svh, 2rem);
+}
+#index-menu a svg { margin-left: auto; width: .58em; height: .58em; flex: none }
+#index-menu a:is(:active,:focus-visible) { color: var(--acid-lime) }
+@media (hover:hover) and (pointer:fine) {
+  #index-menu a:hover { color: var(--acid-lime) }
+  #index-menu a:hover span:last-of-type { translate: .11em; font-weight: 700 }
+  #index-menu a:hover svg { translate: -.08em -.06em }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #index-menu[open] { animation: index-open .28s cubic-bezier(.2,.75,.25,1) }
+  @keyframes index-open { from { clip-path: inset(0 0 100%) } to { clip-path: inset(0) } }
+  #index-menu a span:last-of-type, #index-menu a svg {
+    transition: translate .32s var(--ease-out), font-weight .32s var(--ease-out);
+  }
+  #index-menu a { transition: color .18s }
+}

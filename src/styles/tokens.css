@@ -1,0 +1,14 @@
+:root {
+  --paper: #F0EFE6;
+  --forest: #172B20;
+  --acid-lime: #DBFE54;
+  --ink: #101010;
+  --border: #172b2040;
+  --muted: #506057;
+  --focus: var(--ink);
+  --series: var(--acid-lime);
+  --axis: #ced8cc;
+  --gap: clamp(1rem, 2vw, 2rem);
+  --margin: clamp(1.2rem, 5vw, 6rem);
+  --section: clamp(3rem, 5vw, 6rem);
+}

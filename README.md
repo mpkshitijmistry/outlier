@@ -1,16 +1,24 @@
-# React + Vite
+﻿# OUTLIER
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+OUTLIER is Kshitij Mistry's independent analytics and business intelligence studio. This standalone site presents the studio's capabilities, three investigations in progress and an interactive conversion-rate revenue simulator.
 
-Currently, two official plugins are available:
+## Technology
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+React 19 and Vite 8 power the site. Custom SVG and CSS handle the charts, with GSAP for motion and Lucide for icons. Fonts are served locally. ESLint checks the source.
 
-## React Compiler
+## Local development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use Node.js 24 and npm. From the repository root, run
 
-## Expanding the ESLint configuration
+```sh
+npm ci
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the local URL printed by Vite. Use `npm run lint` to check the source, `npm run build` to generate `dist/`, and `npm run preview` to inspect that build locally.
+
+## Development status
+
+- The public-facing interface is implemented through Phase 07, including the professional links.
+- **Analytics dashboards and completed investigations are pending.** The current charts use illustrative data. The simulator models revenue scenarios.
+- **Live contact email delivery is pending.** Visitors can copy their draft or use the separate Email link. The form expects a future JSON endpoint configured through `VITE_CONTACT_ENDPOINT` that returns a successful HTTP response with `{"accepted": true}`. Keep delivery credentials on the server.

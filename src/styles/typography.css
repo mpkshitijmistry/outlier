@@ -1,0 +1,17 @@
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+:root {
+  --display: 'Bricolage Grotesque Variable', sans-serif;
+  --ease-out: cubic-bezier(.19,.85,.24,1);
+}
+em { font-style: normal; font-weight: 730 }
+body { font: 400 clamp(1rem, 1.4vw, 1.4rem)/1.42 'Space Grotesk Variable', sans-serif }
+h1 {
+  font: 440 clamp(3rem, 7vw, 7.5rem)/.99 var(--display);
+  letter-spacing: -.012em;
+}
+h2 { font-size: clamp(1.6rem, 2.6vw, 3rem); font-weight: 500; letter-spacing: -.045em }
+.label, figure text { font-family: 'IBM Plex Mono', monospace }
+.label { font-size: clamp(.69rem, .85vw, .9rem); letter-spacing: .05em; text-transform: uppercase }

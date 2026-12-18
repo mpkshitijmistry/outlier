@@ -1,0 +1,10 @@
+.container { width: min(calc(100% - 2 * var(--margin)), 100rem); margin-inline: auto }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap) }
+.math-grid {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+@media (max-width: 48rem) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+}

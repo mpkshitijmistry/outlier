@@ -1,0 +1,45 @@
+@font-face {
+  font-family: 'Mark Hindi';
+  src: url('../assets/scripts/notosansdevanagari.woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Mark Japanese';
+  src: url('../assets/scripts/notosansjp.woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Mark Korean';
+  src: url('../assets/scripts/notosanskr.woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Mark Cyrillic';
+  src: url('../assets/scripts/notosans.woff2');
+  font-weight: 700;
+}
+.wordmark, .wordmark:hover {
+  display: block;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  color: var(--forest);
+  background: transparent;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'Space Grotesk Variable', sans-serif;
+}
+.wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+  font-size: 1000px;
+  font-weight: 700;
+  overflow: hidden;
+}
+.wordmark svg > text, .wordmark .Latin { letter-spacing: -.065em }
+.wordmark .Devanagari { font-family: 'Mark Hindi' }
+.wordmark .Japanese { font-family: 'Mark Japanese' }
+.wordmark .Korean { font-family: 'Mark Korean' }
+.wordmark .Cyrillic { font-family: 'Mark Cyrillic' }

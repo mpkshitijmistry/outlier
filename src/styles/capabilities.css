@@ -1,0 +1,175 @@
+.boundary {
+  height: clamp(6rem, 15vw, 19rem);
+  position: relative;
+  color: var(--forest);
+}
+.boundary svg { width: 100%; height: 100%; display: block }
+.boundary i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: .66rem;
+  aspect-ratio: 1;
+  border: 2px solid;
+  border-radius: 50%;
+  background: var(--paper);
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 54.01rem) and (prefers-reduced-motion: no-preference) {
+    .surface {
+      animation: fill-graph linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    @keyframes fill-graph {
+      from { clip-path: inset(100% 0 0) }
+      to { clip-path: inset(0) }
+    }
+  }
+}
+.capabilities {
+  --focus: var(--acid-lime);
+  --hairline: 1px solid color-mix(in srgb, var(--paper) 32%, transparent);
+  background: var(--forest) url('../assets/grain.svg');
+  color: var(--paper);
+}
+.chapter { width: min(91%, 120rem); margin: auto; padding-block: var(--section) }
+.chapter-intro, .chapter-end {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--gap);
+  margin-block: var(--gap) calc(1.6 * var(--section));
+}
+.chapter h2, .chapter-end p {
+  font: 420 min(8.2vw, 10.8rem)/.95 var(--display);
+  font-variation-settings: 'opsz' 84, 'wdth' 90;
+  letter-spacing: -.006em;
+}
+.chapter-intro p { width: 32%; max-width: 36ch; margin-bottom: .5em }
+.services {
+  display: grid;
+  grid-template-columns: 34% minmax(0,1fr);
+  column-gap: 8%;
+  grid-template-rows: repeat(4, max-content) 1fr;
+  align-items: start;
+}
+.service {
+  grid-column: 1;
+  border: none;
+  border-top: var(--hairline);
+  position: relative;
+  padding: 0;
+  transition: none;
+  text-transform: uppercase;
+  text-align: left;
+  font: 400 clamp(.84rem, 1.1vw, 1.45rem)/1.3 'IBM Plex Mono', monospace;
+}
+.service:last-of-type { border-bottom: var(--hairline) }
+.service-text { display: flex; gap: .6rem; align-items: center; width: 100%; padding-block: 1.4em }
+.service-text b { font-weight: 400; font-size: 2em; letter-spacing: -.08em }
+.service-text span { margin-left: auto; font-size: 1.5em }
+.service:hover { background: transparent; color: var(--paper) }
+.service[aria-expanded=true] { background: transparent; color: var(--acid-lime) }
+.sweep {
+  position: absolute;
+  inset: 0;
+  background: var(--acid-lime);
+  color: var(--forest);
+  clip-path: inset(0 100% 0 0);
+  padding-inline: .55em;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sweep { transition: clip-path .32s var(--ease-out), padding-inline .32s var(--ease-out); padding-inline: 0 }
+  .sweep span { translate: -8px; transition: translate .28s var(--ease-out) }
+}
+@media (hover:hover) and (pointer:fine) {
+  .service:hover .sweep { clip-path: inset(0); padding-inline: .55em }
+  .service:hover .sweep span { translate: 0 }
+}
+.service:not([aria-disabled=true]):active { background: var(--acid-lime); color: var(--forest) }
+.service[aria-disabled=true] { cursor: default }
+.services article { grid-area: 1 / 2 / 6; min-width: 0 }
+.services article[inert] { opacity: 0; visibility: hidden }
+.chapter h3 {
+  font-size: clamp(2rem, 3.6vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  margin: 0 0 .36em;
+}
+.services article > p { max-width: 58ch; font-size: .94em }
+.business-chart {
+  margin-block: var(--gap);
+  border-block: var(--hairline);
+  padding-block: 1.2rem;
+  font: 400 clamp(.75rem, 1vw, 1.1rem)/1.5 'IBM Plex Mono', monospace;
+}
+.business-chart figcaption { color: var(--axis); margin-bottom: 1.2rem }
+.business-chart svg { width: 100%; height: clamp(7rem, 11vw, 14rem); display: block; margin-block: .6rem }
+.legend, .metrics, .values, .stage { display: flex; justify-content: space-between }
+.legend span:nth-child(2), .business-chart b { color: var(--acid-lime) }
+.business-chart b, .values span { display: block; font-weight: 400 }
+.values > div { flex: 1; text-align: center }
+.metrics b { font-size: 1.55em }
+.business-chart p { font: 400 max(.9rem, 1em)/1.45 'Space Grotesk Variable', sans-serif; margin-top: 1em }
+.business-chart table { width: 100%; text-align: center; border-spacing: 3px }
+.business-chart th { font-weight: 400 }
+.business-chart td {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--acid-lime) calc(26% + var(--level) * .74), var(--forest));
+  padding-block: 1em;
+}
+.stage { margin-top: .8rem; flex-wrap: wrap }
+.stage span { margin-right: auto }
+.stage i { height: .75rem; background: var(--acid-lime); margin: .4rem auto 0 }
+.stage::before { content: ''; order: 1; width: 100% }
+.stage i { order: 2 }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.scope { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); font-size: max(.95rem, .8em) }
+.scope h4 { font-weight: 400; color: var(--axis); margin: 0 0 1em }
+.scope ul { margin: 0; padding: 0; list-style: none }
+.scope li { padding-block: .55em; border-top: var(--hairline) }
+.chapter-end { border-top: var(--hairline); padding-top: var(--section); margin: calc(1.5 * var(--section)) 0 0; align-items: start }
+.chapter-end p { font-size: min(3.65vw, 4.9rem); line-height: 1.08; letter-spacing: -.012em; font-variation-settings: 'opsz' 52, 'wdth' 96 }
+@media (max-width: 54rem) {
+  .chapter { width: 89% }
+  .chapter-intro, .chapter-end { display: block }
+  .chapter-intro p { width: 100%; margin-top: 1.6rem; max-width: 46ch }
+  .chapter h2 { font-size: 11.5vw }
+  .services { display: block }
+  .service { width: 100% }
+  .service-text { padding-block: 1em }
+  .services article { padding-block: 1rem 2.5rem }
+  .services article[inert] { display: none }
+  .chapter-end p { margin-top: 1rem; font-size: 6vw }
+}
+@media (max-width: 36rem) {
+  .scope { grid-template-columns: 1fr }
+  .service { font-size: .76rem }
+  .business-chart .label { letter-spacing: 0 }
+  .chapter-end p { font-size: 8vw }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .services article { transition: opacity .24s .12s, visibility 0s .12s }
+  .services article[inert] { transition: opacity .12s, visibility 0s .12s }
+  .services article:not([inert]) .plot :is(rect, .stage i, td, polyline) {
+    animation: chart-in .46s .1s backwards var(--ease-out);
+  }
+  .services article:not([inert]) .plot rect {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation-name: grow-bar;
+  }
+  .services article:not([inert]) .plot td { animation-name: cell-in }
+  .plot tr:nth-child(2) { --delay: .16s }
+  .plot tr:nth-child(3) { --delay: .22s }
+  .services article:not([inert]) .plot tr td { animation-delay: var(--delay, .1s) }
+  @keyframes cell-in { from { opacity: 0 } }
+  @keyframes chart-in { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+  @keyframes grow-bar { from { transform: scaleY(0) } }
+  @media (max-width: 54rem) {
+    .services article:not([inert]) { animation: panel-in .22s ease-out }
+    @keyframes panel-in { from { opacity: 0 } }
+  }
+}

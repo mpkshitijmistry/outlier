@@ -12,6 +12,47 @@ dist
 dist-ssr
 *.local
 
+# Environment and credentials
+.env
+.env.*
+.envrc
+.npmrc
+.netrc
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+api-key*
+api_key*
+apikey*
+*.secret
+*.credentials
+*.env
+service-account*.json
+*firebase-adminsdk*.json
+
+# Local checks and temporary captures
+.vite/
+coverage/
+playwright-report/
+test-results/
+screenshots/
+outlier-check/
+tmp/
+temp/
+*[Ss]creenshot*.png
+*[Ss]creenshot*.jpg
+/*[0-9].png
+/*.webm
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

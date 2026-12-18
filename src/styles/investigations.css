@@ -1,0 +1,226 @@
+.histogram { height: clamp(4rem, 9vw, 12rem); display: flex }
+.histogram i { flex: 1; background: var(--forest) url('../assets/grain.svg'); transform-origin: top }
+#investigations { scroll-margin-top: 1rem; overflow-anchor: none }
+#investigations:focus { outline: none }
+.edition { width: min(91%, 120rem); margin: auto; padding: var(--section) 0 }
+.folio, .study-meta, .comparison, .session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.folio, .study-meta { border-top: 1px solid; padding-top: 1rem }
+.proof { position: relative; margin: var(--section) 0 calc(1.6 * var(--section)) }
+.proof h2, .experiment h3 {
+  margin: 0;
+  font: 480 min(10.5vw, 14rem)/1.02 var(--display);
+  font-variation-settings: 'opsz' 92, 'wdth' 94;
+  letter-spacing: -.012em;
+}
+.proof h2 { display: grid; justify-items: start; line-height: .91 }
+.proof span:nth-child(2) { justify-self: center; font-weight: 310 }
+.proof em { justify-self: end; letter-spacing: -.005em }
+.proof p { position: absolute; bottom: 0; width: 39%; max-width: 38ch }
+.study-meta strong { font-weight: 400; background: var(--acid-lime); padding: .3em .55em }
+.study-body {
+  display: grid;
+  grid-template-columns: 42% 52%;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: calc(.72 * var(--section));
+}
+.investigation:nth-of-type(even) .study-body { grid-template-columns: 52% 42% }
+.investigation:nth-of-type(even) figure { order: -1 }
+.investigation h3 {
+  font-size: clamp(2.5rem, 4.15vw, 6rem);
+  line-height: 1.02;
+  font-family: var(--display);
+  font-variation-settings: 'opsz' 64, 'wdth' 95;
+  font-weight: 620;
+  letter-spacing: -.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+.question { font-size: 1.23em; line-height: 1.24; letter-spacing: -.03em; margin: 1em 0 .75em }
+.tools, .plate figcaption { color: var(--muted) }
+.investigation details { border-top: 1px solid var(--border); margin-bottom: var(--section) }
+.edition summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+.edition summary::-webkit-details-marker { display: none }
+.edition summary::after {
+  content: '+';
+  font-size: 1.5em;
+  text-align: center;
+  width: 1.6em;
+  line-height: 1.6;
+}
+.edition details[open] summary::after { content: '\2212'; background: var(--forest); color: var(--acid-lime) }
+.assumptions details[open] summary::after { background: var(--acid-lime); color: var(--forest) }
+@media (hover:hover) and (pointer:fine) {
+  .edition summary:hover::after { background: var(--acid-lime); color: var(--forest) }
+  .quarters > div:hover, .buyers > div:hover { outline: 1px solid var(--forest); outline-offset: 2px }
+  .quarters > div:hover .up i, .session-row:hover i { background: var(--ink) }
+  .session-row:hover, .quarters > div:hover > span, .buyers > div:hover b { text-decoration: underline; text-underline-offset: .22em }
+  .buyers > div:hover circle[opacity="1"] { stroke: var(--forest) }
+}
+@media (prefers-reduced-motion:no-preference) and (pointer:fine) and (hover:hover) {
+  .quarters, .buyers, .session-row { cursor: crosshair }
+}
+.research-plan, .assumptions p { font-size: clamp(.95rem, 1.13vw, 1.4rem) }
+.research-plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); padding-block: var(--gap) }
+.research-plan p + p { margin-top: .6em }
+.research-plan h4 { margin: 0 0 .6em; color: var(--muted); font-weight: 400 }
+@media (prefers-reduced-motion: no-preference) {
+  .edition summary::after { transition: rotate .2s var(--ease-out), background-color .18s, color .18s }
+  .edition details[open] summary::after { rotate: 180deg }
+  @supports (interpolate-size: allow-keywords) {
+    .edition details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition: block-size .26s var(--ease-out), content-visibility .26s allow-discrete;
+    }
+    .edition details[open]::details-content { block-size: auto }
+  }
+  .edition details[open] > :not(summary) { animation: disclose .22s ease-out }
+  @keyframes disclose { from { opacity: 0; transform: translateY(-5px) } }
+}
+.research-plan ul { margin: 0; list-style: none; padding: 0 }
+.research-plan li { border-top: 1px solid var(--border); padding: .35em 0 }
+.plate {
+  margin: 0;
+  font: 400 clamp(.8rem, 1.14vw, 1.4rem)/1.4 'IBM Plex Mono', monospace;
+}
+.plate-key { margin-bottom: 1.2em; font-size: 1.18em; letter-spacing: -.04em }
+.plate figcaption { margin-top: 1.2rem }
+.quarters, .buyers { display: grid; grid-template-columns: repeat(4,1fr); text-align: center }
+.quarters i, .session-row i { display: block; background: var(--forest); width: 55% }
+.up, .down { height: clamp(7rem, 11vw, 15rem); display: flex; flex-direction: column; align-items: center; gap: .25rem }
+.up { justify-content: end; border-bottom: 1px solid }
+.down i { background: var(--acid-lime); border: 1px solid; border-top: none }
+.buyers { gap: 3%; padding-block: var(--gap); border-block: 1px solid var(--border) }
+.buyers svg { width: 100%; display: block; margin-block: 1.2rem }
+.buyers b { font-size: 1.35em }
+.session-row { margin-top: 1rem; display: grid; grid-template-columns: 1fr auto }
+.session-row i { grid-column: 1/-1; justify-self: center; height: clamp(1rem, 2vw, 3rem) }
+.experiment {
+  background: var(--forest) url('../assets/grain.svg');
+  color: var(--paper);
+  --focus: var(--acid-lime);
+  --rule-light: 1px solid #f0efe659;
+  padding: clamp(1rem, 4vw, 5rem);
+}
+.experiment h3 { font-weight: 390; font-variation-settings: 'opsz' 72, 'wdth' 90; font-size: min(5.65vw, 7.5rem); margin-block: .5em .3em }
+.experiment .reveal p { margin-bottom: calc(.75 * var(--section)) }
+.simulation, .assumptions { display: grid; grid-template-columns: 41% 53%; justify-content: space-between }
+.parameter { border-top: var(--rule-light); padding: .8rem 0 .2rem; display: grid; grid-template-columns: 1fr 8rem; align-items: center; gap: .3rem }
+.parameter label, .comparison { font-size: clamp(.94rem, 1.2vw, 1.5rem) }
+.parameter input { min-width: 0; color: inherit; font: 1rem 'IBM Plex Mono', monospace }
+.parameter input[type=number] { border: var(--rule-light); padding: .5rem; background: transparent; color-scheme: dark; height: 44px }
+.slider { position: relative; grid-column: 1/-1; height: 44px }
+.slider::before, .slider::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% - 2px);
+  width: 100%;
+  height: 4px;
+  background: var(--paper);
+  opacity: .35;
+  pointer-events: none;
+}
+.slider::after { width: var(--progress); opacity: 1; background: var(--acid-lime) }
+.slider input {
+  appearance: none;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  height: 44px;
+  width: 100%;
+  cursor: pointer;
+  --handle: var(--acid-lime);
+}
+.slider input:is(:active,:focus-visible) { --handle: var(--paper) }
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 19px; height: 19px;
+  background: var(--handle);
+  border: 2px solid var(--forest);
+  outline: 1px solid var(--handle);
+  border-radius: 50%;
+}
+.slider input::-moz-range-thumb {
+  width: 16px; height: 16px;
+  background: var(--handle);
+  border: 2px solid var(--forest);
+  outline: 1px solid var(--handle);
+  border-radius: 50%;
+}
+.parameter:focus-within label { color: var(--acid-lime) }
+@media (forced-colors:active) {
+  .slider input { appearance: auto }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .delta { animation: number-settle .18s var(--ease-out) }
+  @keyframes number-settle { from { translate: 0 .045em } }
+}
+.parameter small { grid-column: 1/-1; color: var(--acid-lime); margin-bottom: .7rem }
+.parameter input[aria-invalid=true] { border-color: var(--acid-lime) }
+.experiment button { border-color: var(--paper); margin-top: 1rem }
+.results { border-top: var(--rule-light); padding-top: 1.2rem; min-width: 0; container-type: inline-size }
+.delta {
+  display: block;
+  color: var(--acid-lime);
+  font: 500 12cqw/1.25 'Space Grotesk Variable', sans-serif;
+  letter-spacing: -.06em;
+  overflow-wrap: anywhere;
+  margin-block: .18em;
+}
+.comparison { margin-top: 2.4rem }
+.comparison div { width: 100%; border-bottom: var(--rule-light) }
+.comparison i { display: block; height: 1.5rem; background: var(--paper) }
+.comparison:last-child i { background: var(--acid-lime) }
+.assumptions { margin-top: var(--section); padding-top: 1rem; border-top: var(--rule-light); align-items: baseline }
+.assumptions summary { color: var(--acid-lime) }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .edition .reveal, .histogram i {
+      animation: study-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 23%;
+    }
+    .histogram i { animation-name: print-bars }
+    .proof .reveal { animation-timing-function: cubic-bezier(.22,.68,.32,1) }
+    @keyframes print-bars { from { transform: scaleY(.25) } to { transform: scaleY(1) } }
+    @keyframes study-reveal { from { opacity: .15; translate: 0 1rem } to { opacity: 1; translate: none } }
+  }
+}
+@media (max-width: 60rem) {
+  .proof p { position: static; width: auto; margin-top: 2rem }
+  .proof h2 { font-size: 14vw; line-height: .96 }
+  .study-body, .investigation:nth-of-type(even) .study-body,
+  .simulation, .assumptions, .research-plan { grid-template-columns: minmax(0,1fr); row-gap: 1.75rem }
+  .investigation:nth-of-type(even) figure { order: 0 }
+  .study-meta { justify-content: start; column-gap: 1rem }
+  .study-meta span:nth-child(2) { order: 3; width: 100% }
+  .experiment h3 { font-size: 9vw }
+  .experiment em { display: block }
+  .results { min-height: 21rem }
+  .edition { width: 89% }
+  .assumptions { row-gap: 1rem }
+}
+@media (max-width: 30rem) {
+  .parameter { grid-template-columns: 1fr 7.5rem }
+  .folio, .study-meta { font-size: .625rem }
+  .experiment .label { letter-spacing: 0 }
+  .plate-key { font-size: 1rem }
+  .experiment h3 { font-size: 9.3vw }
+}

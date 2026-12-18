@@ -1,0 +1,140 @@
+.closing-width { width: min(91%, 120rem); margin: auto }
+.behind {
+  background: var(--forest) url('../assets/grain.svg');
+  color: var(--paper);
+  padding-block: clamp(2rem, 3.4vw, 5rem);
+}
+.behind h2, #contact h2 {
+  font: 460 min(8.3vw, 10.9rem)/1.04 var(--display);
+  font-variation-settings: 'wdth' 91, 'opsz' 86;
+  letter-spacing: -.008em;
+}
+.behind h2 {
+  display: grid;
+  grid-template-columns: 40% 26% 34%;
+  margin: .28em 0 .4em;
+}
+.behind h2 span:nth-child(2) { justify-self: center }
+.behind em { justify-self: end; color: var(--acid-lime); font-weight: 780 }
+.byline, #contact { display: grid; grid-template-columns: 46% 50%; justify-content: space-between; gap: var(--gap) 0 }
+.byline { border-top: 1px solid #f0efe666; padding-top: var(--gap) }
+.byline strong { display: block; font-size: 1.32em; font-weight: 500; letter-spacing: -.04em; margin-bottom: .2em }
+.byline p { max-width: 44ch; text-wrap: pretty }
+.closing { background: var(--acid-lime) url('../assets/grain.svg'); color: var(--forest) }
+#contact { padding-block: var(--section) var(--gap) }
+#contact:focus-visible { outline: none }
+#contact:focus-visible > div > .label { text-decoration: underline; text-underline-offset: .3em }
+#contact h2 { font-weight: 370; font-variation-settings: 'wdth' 92, 'opsz' 70; line-height: .94; font-size: min(7vw, 9rem); margin: .35em 0 .45em }
+#contact em { display: block }
+.inquiry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 1.25rem var(--gap);
+}
+.inquiry > :nth-child(n+3) { grid-column: 1/-1 }
+.inquiry label { display: grid; gap: .2rem }
+.inquiry input, .inquiry textarea {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  padding: .45rem 0;
+  min-height: 44px;
+  font: inherit;
+}
+.inquiry textarea { resize: vertical; min-height: 5rem }
+.inquiry :is(input,textarea)::placeholder { color: var(--forest); opacity: .74 }
+.inquiry-actions, .credits, .credits a { display: flex; align-items: center; gap: .6rem }
+.inquiry-actions { flex-wrap: wrap }
+.inquiry button { min-height: 44px; font-size: 1rem }
+.inquiry button[type=submit] { background: var(--forest); color: var(--paper) }
+.inquiry label { position: relative }
+.inquiry label::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--forest);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.inquiry label:focus-within::after { transform: none }
+.inquiry button[type=submit]:is(:active,:focus-visible) { background: var(--paper); color: var(--forest) }
+@media (hover:hover) and (pointer:fine) {
+  .inquiry button[type=submit]:hover { background: var(--paper); color: var(--forest) }
+  .closing tspan:hover { fill: var(--ink); stroke: var(--ink); stroke-width: 18px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .inquiry label::after { transition: transform .28s var(--ease-out) }
+  .inquiry button svg { transition: translate .25s var(--ease-out) }
+  .inquiry button:hover svg { translate: 3px -3px }
+  .closing tspan { stroke: var(--ink); stroke-width: 0; transition: fill .2s, stroke-width .26s var(--ease-out) }
+  .behind .introduced > * { animation: set-type .55s backwards var(--ease-out) }
+  .behind .introduced :nth-child(2) { animation-delay: .07s }
+  .behind .introduced em { animation-delay: .14s }
+  @keyframes set-type { from { font-weight: 270; clip-path: inset(0 0 100%) } to { clip-path: inset(0) } }
+}
+.inquiry button[type=button] { text-decoration: underline; text-underline-offset: .25em; border: none }
+.inquiry [role=status] { min-height: 1.5em; font-size: .92rem }
+.elsewhere {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid;
+}
+.elsewhere h2 { margin: 1.2rem 0; font-weight: 400 }
+.elsewhere a {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  min-height: 56px;
+  padding: .75rem .9rem;
+  font: 530 clamp(1.5rem, 2.3vw, 3rem)/1.05 var(--display);
+  letter-spacing: -.02em;
+  color: var(--forest);
+  text-decoration: none;
+}
+.elsewhere a + a { border-top: 1px solid var(--forest) }
+.elsewhere a svg:last-child { margin-left: auto }
+.elsewhere a:is(:active,:focus-visible) { background: var(--forest); color: var(--acid-lime) }
+@media (hover:hover) and (pointer:fine) {
+  .elsewhere a:hover { background: var(--forest); color: var(--acid-lime) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .elsewhere a { transition: background-color .22s, color .22s }
+  .elsewhere a span:last-of-type, .elsewhere a svg:last-child { transition: translate .3s var(--ease-out) }
+  .elsewhere a:is(:focus-visible,:active) span:last-of-type { translate: .25em 0 }
+  .elsewhere a:is(:focus-visible,:active) svg:last-child { translate: 3px -3px }
+  @media (hover:hover) and (pointer:fine) {
+    .elsewhere a:hover span:last-of-type { translate: .25em 0 }
+    .elsewhere a:hover svg:last-child { translate: 3px -3px }
+  }
+}
+@media (max-width: 54rem) {
+  .elsewhere { grid-template-columns: 1fr }
+  .elsewhere h2 { margin: 0; padding-block: 1rem; border-bottom: 1px solid }
+}
+.credits { justify-content: space-between; border-top: 1px solid; padding-top: .4rem }
+.credits a { color: inherit; min-height: 44px; text-underline-offset: .25em }
+.closing footer > svg { display: block; width: 100%; fill: currentColor }
+.closing footer text { font: 700 1000px 'Space Grotesk Variable', sans-serif; letter-spacing: -.065em }
+@media (max-width: 54rem) {
+  .closing-width { width: 89% }
+  #contact { grid-template-columns: 1fr; row-gap: 2rem }
+  #contact h2 { font-size: 9vw }
+  #contact em { display: inline }
+}
+@media (max-width: 36rem) {
+  .behind h2 { grid-template-columns: 60% 40%; font-size: 11.6vw; margin-block: .5em }
+  .behind h2 span:nth-child(2) { justify-self: end }
+  .behind em { grid-column: 1/-1 }
+  .byline, .inquiry { grid-template-columns: 1fr }
+  .byline { gap: .75rem }
+  #contact h2 { font-size: 13vw }
+  #contact em { display: block }
+  .inquiry { row-gap: 1rem }
+}
