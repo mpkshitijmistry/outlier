@@ -15,10 +15,10 @@ async function submitInquiry(data) {
 }
 
 const fields = [
-  { name: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
-  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
-  { name: 'website', label: 'Business website (optional)', type: 'url', autoComplete: 'url', placeholder: 'https://' },
-  { name: 'message', label: 'Message', placeholder: 'What are you trying to figure out?' },
+  { name: 'name', maxLength: 120, label: 'Name', type: 'text', autoComplete: 'name' },
+  { name: 'email', maxLength: 254, label: 'Email', type: 'email', autoComplete: 'email' },
+  { name: 'website', maxLength: 500, label: 'Business website (optional)', type: 'url', autoComplete: 'url', placeholder: 'https://' },
+  { name: 'message', maxLength: 3000, label: 'Message', placeholder: 'What are you trying to figure out?' },
 ]
 
 export default function ContactForm() {
@@ -81,6 +81,7 @@ export default function ContactForm() {
       <button type="submit" disabled={sending}>Let's talk. <ArrowUpRight aria-hidden="true" /></button>
       {!endpoint && <button type="button" onClick={copyDraft}>Copy draft</button>}
     </div>
+    <div hidden aria-hidden="true"><input type="text" name="companyFax" tabIndex={-1} autoComplete="off" /></div>
     <p role="status">{status || (!endpoint && 'Email delivery is unavailable. You can copy your draft.')}</p>
   </form>
 }
