@@ -26,7 +26,7 @@
 }
 
 .rule { height: 1px; background: currentColor; opacity: .55 }
-.hero main {
+.hero .hero-content {
   flex: 1;
   display: grid;
   grid-template-columns: 54% 46%;
@@ -108,7 +108,7 @@
 }
 @media (max-width: 54rem) {
   .hero { width: 89%; min-height: auto }
-  .hero main { grid-template-columns: 100%; gap: 2rem }
+  .hero .hero-content { grid-template-columns: 100%; gap: 2rem }
   .scatter { width: min(100%, 31rem); justify-self: center }
   .support { display: grid; grid-template-columns: 55% 45%; align-items: end }
   .support .label { grid-column: 1 / -1 }

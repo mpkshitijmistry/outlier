@@ -38,14 +38,14 @@ export default function Hero() {
     <div className="rule" />
     <Wordmark />
     <div className="rule" />
-    <main>
+    <div className="hero-content">
       <Scatter />
       <div className="support detail">
         <div className="label">001 / The unexpected</div>
         <h1>Beyond the<br /><em>obvious.</em></h1>
         <p>Turning complex data into clarity, direction and better business decisions.</p>
       </div>
-    </main>
+    </div>
     <div className="rule" />
     <footer className="label detail">
       <span>Data / Intelligence / Strategy</span>
