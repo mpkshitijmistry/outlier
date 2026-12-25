@@ -5,7 +5,7 @@ import '../styles/index-menu.css'
 
 const chapters = ['Introduction', 'Capabilities', 'Investigations', 'Contact']
 
-export default function IndexMenu() {
+export default function IndexMenu({ home = '' }) {
   const dialog = useRef(null)
   const trigger = useRef(null)
   const returnPosition = useRef(null)
@@ -38,7 +38,7 @@ export default function IndexMenu() {
             <button type="button" onClick={() => dialog.current.close()}>Close [−]</button>
           </div>
           {chapters.map((name, index) =>
-            <a key={name} href={'#'+name.toLowerCase()}
+            <a key={name} href={home+'#'+name.toLowerCase()}
               onClick={() => {
                 returnPosition.current = null
                 dialog.current.close()

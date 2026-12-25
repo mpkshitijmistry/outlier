@@ -1,3 +1,5 @@
+import { route, allocation, share } from '../data/revenue'
+
 // Illustrations are independent of the research records.
 const quarters = [
   { revenue: 60, cost: 36 }, { revenue: 80, cost: 52 },
@@ -74,6 +76,35 @@ export function ResearchPlan({ study }) {
 }
 
 export default function Investigation({ study }) {
+  if (study.id === '001' && import.meta.env.STUDY_ENABLED) {
+    return <article className="investigation" aria-labelledby={study.slug}>
+      <a className="study-link" href={route} aria-labelledby={study.slug + ' explore-study'}>
+        <div className="study-meta label reveal">
+          <span>Investigation / 001</span><span>E-commerce / Profitability</span><strong>Demonstration / FY 2025</strong>
+        </div>
+        <div className="study-body">
+          <div>
+            <h3 id={study.slug}>{study.title}</h3>
+            <p className="question">{study.prompt}</p>
+            <span className="label" id="explore-study">Explore the investigation ↗</span>
+          </div>
+          <figure className="plate reveal">
+            <div className="plate-key">Where each dollar goes</div>
+            {allocation.map(([name, value], i) => <div className="session-row" key={name}>
+              <span>{name}</span><span>{share(value)}</span>
+              <i style={{width: share(value), justifySelf: 'start', background: i === 3 ? 'var(--acid-lime)' : undefined}} />
+            </div>)}
+            <figcaption className="label">Share of net revenue / FY 2025</figcaption>
+          </figure>
+        </div>
+      </a>
+      <details>
+        <summary className="label">Behind the investigation <span className="sr">{study.title}</span></summary>
+        <p>What does an e-commerce business keep after discounts, returns and operating costs?</p>
+        <a className="study-link label" href={route}>Read Beyond Revenue ↗</a>
+      </details>
+    </article>
+  }
   const Graphic = illustrations[study.concept]
   return <article className="investigation" aria-labelledby={study.slug}>
     <div className="study-meta label reveal">
